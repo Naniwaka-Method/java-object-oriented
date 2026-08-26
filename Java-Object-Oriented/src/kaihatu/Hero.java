@@ -3,6 +3,20 @@ package kaihatu;
 public class Hero {
 	String name; // 名前の宣言
 	int hp; // HPの宣言
+	static int money; // static変数の宣言
+	
+	Hero(String name){
+		this.hp = 100;
+		this.name = name;
+	}
+	
+	Hero(){
+		this("ダミー");
+	}
+	
+	static void setRandomMoney() {   // staticを付けたメソッド
+        Hero.money = (int)(Math.random() * 1000);
+    }
 	
 	public void sleep() {
 		this.hp = 100;
