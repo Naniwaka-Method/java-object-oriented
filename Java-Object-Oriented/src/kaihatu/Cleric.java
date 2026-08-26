@@ -5,9 +5,23 @@ import java.util.Random;
 public class Cleric {
 	String name;
 	int hp = 50;
-	final int MAX_HP = 50;
+	static final int MAX_HP = 50;
 	int mp = 10;
-	final int MAX_MP = 10;
+	static final int MAX_MP = 10;
+	
+	Cleric(String name,int hp,int mp) {
+		this.name = name;
+		this.hp = hp;
+		this.mp = mp;
+	}
+	
+	Cleric(String name,int hp){
+		this(name, hp, MAX_MP);
+	}
+	
+	Cleric(String name){
+		this(name, MAX_HP,MAX_MP);
+	}
 	
 	public void selfAid() {
 		this.mp -= 5;
